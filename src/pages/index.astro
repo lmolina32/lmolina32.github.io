@@ -34,27 +34,4 @@ const posts = (await getPosts()).slice(0, 5);
       <div class="photo photo-missing">Your photo goes here. Save it as src/assets/photo.jpg</div>
     )}
   </div>
-
-  <h2>Work</h2>
-  <ul class="plain">
-    {work.map((job) => (
-      <li>{job.company}, {job.role.toLowerCase()} <span class="muted">{job.when}</span></li>
-    ))}
-    <li><a href="/about/">More about my work</a></li>
-  </ul>
-
-  <h2>Projects</h2>
-  <ul class="plain">
-    {projects.slice(0, 3).map((p) => (
-      <li><a href={p.url}>{p.name}</a>: {p.summary}</li>
-    ))}
-    <li><a href="/projects/">All projects</a></li>
-  </ul>
-
-  {posts.length > 0 && (
-    <Fragment>
-      <h2>Writing</h2>
-      <PostList posts={posts} />
-    </Fragment>
-  )}
 </Base>
