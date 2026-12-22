@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects';
+---
+<Base title="Projects" description="Software projects by Leonardo Molina.">
+  <h1>Projects</h1>
+  {projects.map((p) => (
+    <section>
+      <h3><a href={p.url}>{p.name}</a></h3>
+      <p class="muted">{p.when}. {p.tools}</p>
+      <p set:html={p.description} />
+    </section>
+  ))}
+</Base>

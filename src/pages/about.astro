@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { work } from '../data/work';
+---
+<Base title="About" description="About Leonardo Molina.">
+  <h1>About</h1>
+  <p>
+    I’m a senior at Notre Dame, majoring in computer science and in applied and
+    computational mathematics and statistics. I graduate in May 2027.
+  </p>
+  <p>
+    I’ve mostly gone for courses close to the machine: operating systems,
+    compilers, distributed systems, computer networks, and high-frequency trading. Most of my
+    <a href="/projects/">projects</a> came out of them. But I also have an interest in AI and 
+    learning more outside of class. The courses and projects I have done have sparked my interest
+    in these areas. 
+  </p>
+
+  <h2>Work</h2>
+
+  {work.map((job) => (
+    <section>
+      <h3>{job.company}</h3>
+      <p class="muted">{job.role}, {job.when}</p>
+      <p>{job.description}</p>
+    </section>
+  ))}
+</Base>

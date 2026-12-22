@@ -1,0 +1,62 @@
+:root {
+  --text: #222;
+  --muted: #666;
+  --rule: #ddd;
+  --link: #0b4a8f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+  max-width: 42rem;
+  color: var(--text);
+  background: #fff;
+  font: 1.125rem/1.6 Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+  overflow-wrap: break-word;
+}
+
+a { color: var(--link); text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 1.75rem; margin: 0 0 1rem; }
+h2 { font-size: 1.25rem; margin: 2.5rem 0 0.75rem; }
+h3 { font-size: 1.125rem; margin: 1.75rem 0 0.25rem; }
+p { margin: 0 0 1rem; }
+img { max-width: 100%; height: auto; }
+
+header { margin-bottom: 3rem; }
+nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1.25rem; }
+nav a { color: inherit; text-decoration: none; }
+nav a:hover, nav a[aria-current] { text-decoration: underline; }
+nav .home { margin-right: auto; font-weight: bold; }
+
+.muted { color: var(--muted); font-size: 1rem; }
+
+.intro { display: flex; gap: 2rem; align-items: flex-start; }
+.intro > div:first-child { flex: 1; }
+.photo { flex: none; width: 11rem; }
+.photo img { display: block; width: 100%; }
+.photo-missing {
+  height: 13.75rem; padding: 0.75rem; border: 1px dashed #999;
+  color: var(--muted); font-size: 0.9rem; line-height: 1.4;
+}
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { margin-bottom: 0.6rem; }
+
+article pre { padding: 0.9rem 1rem; overflow-x: auto; border: 1px solid var(--rule); font-size: 0.9rem; line-height: 1.5; }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; }
+pre code { font-size: inherit; }
+blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--rule); color: var(--muted); }
+
+@media (max-width: 34rem) {
+  header { margin-bottom: 2rem; }
+  nav { justify-content: flex-start; }
+  nav .home { width: 100%; }
+  .intro { flex-direction: column-reverse; gap: 1.5rem; }
+  .intro > div:first-child { flex: none; }
+  .photo { width: 9rem; }
+}

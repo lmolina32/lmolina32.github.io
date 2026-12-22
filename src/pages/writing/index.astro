@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../data/writing';
+const posts = await getPosts();
+---
+<Base title="Writing" description="Posts by Leonardo Molina.">
+  <h1>Writing</h1>
+  {posts.length > 0 ? <PostList posts={posts} /> : <p>Nothing here yet.</p>}
+  <p class="muted"><a href="/rss.xml">RSS feed</a></p>
+</Base>

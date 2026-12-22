@@ -1,0 +1,60 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { projects } from '../data/projects';
+import { work } from '../data/work';
+import { getPosts } from '../data/writing';
+
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photo.{jpg,jpeg,png,webp}', { eager: true });
+const photo = Object.values(photos)[0]?.default;
+const posts = (await getPosts()).slice(0, 5);
+---
+<Base>
+  <div class="intro">
+    <div>
+      <h1>Leonardo Molina</h1>
+      <p>
+        Hi! I’m Leo, a senior at the University of Notre Dame, studying computer science
+        and applied math. I am interested in systems software and AI.
+      </p>
+      <p>
+        You can reach me at <a href="mailto:lmolina3@nd.edu">lmolina3@nd.edu</a>,
+        or find me on <a href="https://github.com/lmolina32">GitHub</a> and
+        <a href="https://www.linkedin.com/in/leo-mol3">LinkedIn</a>.
+      </p>
+    </div>
+    {photo && (
+      <div class="photo">
+        <Image src={photo} alt="Leonardo Molina" width={352} loading="eager" />
+      </div>
+    )}
+    {!photo && import.meta.env.DEV && (
+      <div class="photo photo-missing">Your photo goes here. Save it as src/assets/photo.jpg</div>
+    )}
+  </div>
+
+  <h2>Work</h2>
+  <ul class="plain">
+    {work.map((job) => (
+      <li>{job.company}, {job.role.toLowerCase()} <span class="muted">{job.when}</span></li>
+    ))}
+    <li><a href="/about/">More about my work</a></li>
+  </ul>
+
+  <h2>Projects</h2>
+  <ul class="plain">
+    {projects.slice(0, 3).map((p) => (
+      <li><a href={p.url}>{p.name}</a>: {p.summary}</li>
+    ))}
+    <li><a href="/projects/">All projects</a></li>
+  </ul>
+
+  {posts.length > 0 && (
+    <Fragment>
+      <h2>Writing</h2>
+      <PostList posts={posts} />
+    </Fragment>
+  )}
+</Base>

@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = 'Leonardo Molina’s personal site: projects and writing.' } = Astro.props;
+const fullTitle = title ? `${title} – Leonardo Molina` : 'Leonardo Molina';
+const links = [
+  ['/about/', 'About'],
+  ['/projects/', 'Projects'],
+  ['/writing/', 'Writing'],
+];
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Leonardo Molina" href="/rss.xml" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        {path !== '/' && <a class="home" href="/">Leonardo Molina</a>}
+        {links.map(([href, label]) => (
+          <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main><slot /></main>
+  </body>
+</html>
